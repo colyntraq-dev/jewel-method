@@ -1,0 +1,573 @@
+import React, { useState, useEffect } from 'react';
+import { Menu, X, ArrowRight, Instagram, Mail, ChevronDown, ChevronUp, Heart, Coffee, User, Wind, Cookie, RefreshCw, CheckCircle, GraduationCap, Package, Award, Leaf } from 'lucide-react';
+
+const App = () => {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  // Handle scroll for navbar transparency effect
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 50);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  const navLinks = [
+    { name: 'Home', href: '#home' },
+    { name: 'Shop', href: '#featured' },
+    { name: 'Collection', href: '#collection' },
+    { name: 'About', href: '#about' },
+    { name: 'FAQ', href: '#faq' },
+  ];
+
+  const products = [
+    {
+      id: 1,
+      title: "The Soft Reset",
+      price: "250 KES",
+      subtitle: "Everyday Nervous System Care",
+      desc: "A gentle introduction to nervous system regulation designed for real, busy lives. Simple, accessible practices to help you soften stress responses and restore calm without perfection.",
+      icon: <RefreshCw className="w-6 h-6 text-[#c2a878]" />,
+      color: "bg-[#f2efe9]",
+      cta: "Get Guide",
+      label: "Start Here",
+      featured: true
+    },
+    {
+      id: 2,
+      title: "Soft Life Kitchen",
+      price: "1,000 KES",
+      subtitle: "Nourishment Without Urgency",
+      desc: "Reframes nourishment as a form of nervous system care. Inspired by African food wisdom, this guide leads you into intentional eating practices for hormonal balance and regulation.",
+      icon: <Heart className="w-6 h-6 text-[#c2a878]" />,
+      color: "bg-[#fbf9f4]",
+      cta: "Get Book",
+      label: "Flagship Guide",
+      featured: true
+    },
+    {
+      id: 7, // New Bundle Product
+      title: "The Soft Life Bundle",
+      price: "1,500 KES",
+      subtitle: "Complete Collection",
+      desc: "The ultimate starter kit for your soft life journey. Includes Soft Life Kitchen, Soft Blends, and The Soft Reset in one curated package.",
+      icon: <Package className="w-6 h-6 text-[#c2a878]" />,
+      color: "bg-[#f9f7f2]",
+      cta: "Get Bundle",
+      label: "Best Value",
+      featured: true
+    },
+    {
+      id: 3,
+      title: "Soft Blends",
+      price: "600 KES",
+      subtitle: "Rest, Balance & Regulation",
+      desc: "Calming, nourishing beverage experiences designed to support rest and digestion. Each blend supports slow, intentional living through simple, comforting habits.",
+      icon: <Coffee className="w-6 h-6 text-[#c2a878]" />,
+      color: "bg-[#f2efe9]",
+      cta: "Get Book"
+    },
+    {
+      id: 4,
+      title: "Soft Treats",
+      price: "600 KES",
+      subtitle: "Gentle Desserts",
+      desc: "Invites pleasure back into nourishment without stress or shame. Gentle dessert practices that honor sweetness and satisfaction while supporting nervous system balance.",
+      icon: <Cookie className="w-6 h-6 text-[#c2a878]" />,
+      color: "bg-[#fbf9f4]",
+      cta: "Get Book"
+    },
+    {
+      id: 5,
+      title: "Embodied Movement",
+      price: "800 KES",
+      subtitle: "Flow & Release",
+      desc: "Movement as communication, not correction. Intuitive practices for emotional release and body awareness without force, performance, or burnout culture.",
+      icon: <Wind className="w-6 h-6 text-[#c2a878]" />,
+      color: "bg-[#f2efe9]",
+      cta: "Start Moving"
+    },
+    {
+      id: 6,
+      title: "Identity Rebirth",
+      price: "2,500 KES",
+      subtitle: "21-Day Journey",
+      desc: "A guided 21-day journey to release outdated identity patterns. Deep, integrative work for women ready to shift how they live, relate, and express themselves from the inside out.",
+      icon: <User className="w-6 h-6 text-[#c2a878]" />,
+      color: "bg-[#fbf9f4]",
+      cta: "Start Journey"
+    }
+  ];
+
+  const featuredProducts = [
+    products.find(p => p.title === "Soft Life Kitchen"),
+    products.find(p => p.title === "The Soft Reset"),
+    products.find(p => p.title === "The Soft Life Bundle")
+  ];
+
+  const faqs = [
+    { 
+      q: "Is Soft Life Kitchen just another diet or meal plan?", 
+      a: "No. Diets often rely on stress and restriction. This guide reframes food as safety. We focus on nourishment that signals safety to your nervous system, supporting hormonal balance and ending the cycle of urgency around food." 
+    },
+    { 
+      q: "I’m not a dancer or fit. Can I still do Embodied Movement?", 
+      a: "Absolutely. This isn't about how it looks; it's about how it feels. We release the 'performance' aspect entirely. If you can breathe and feel, you can move. It is designed to be accessible to all bodies." 
+    },
+    { 
+      q: "How is Identity Rebirth different from other self-help books?", 
+      a: "It’s not just reading; it’s doing. It’s a 21-day active process. We move beyond mindset (thinking) into embodiment (being), helping you physically and energetically practice your new identity until it becomes your natural state." 
+    },
+    { 
+      q: "Do I need expensive ingredients for Soft Blends or Soft Treats?", 
+      a: "Not at all. The philosophy is 'accessible luxury.' Most ingredients are likely already in your kitchen or easily found. The magic is in the ritual and intention, not just the grocery list." 
+    },
+    { 
+      q: "I feel overwhelmed by 'self-care' tasks. Where do I start?", 
+      a: "Start with The Soft Reset. It was created specifically for when even 'wellness' feels like work. It offers the smallest, gentlest pivots to lower cortisol without adding to your to-do list." 
+    },
+    { 
+      q: "Are these books digital or physical?", 
+      a: "Currently, they are high-quality digital downloads. This allows you instant access to start your journey immediately, and you can print specific pages, recipes, or journal prompts as needed." 
+    },
+  ];
+
+  const methodPoints = [
+    "Built on nervous system science & embodiment",
+    "Gentle, accessible, and beginner-friendly",
+    "Designed for real life, not perfection",
+    "Rooted in sustainable soft living"
+  ];
+
+  return (
+    <div className="font-sans text-[#1c2e26] bg-[#f9f7f2] min-h-screen selection:bg-[#1B4D3E] selection:text-white relative overflow-hidden">
+      
+      {/* --- BACKGROUND ART (Emerald Leaves) --- */}
+      <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        {/* Top Right - Large Leaf */}
+        <Leaf 
+          className="absolute -top-20 -right-20 w-[600px] h-[600px] text-[#1B4D3E] opacity-[0.03] transform rotate-12" 
+          strokeWidth={0.5} 
+        />
+        {/* Middle Left - Medium Leaf */}
+        <Leaf 
+          className="absolute top-1/3 -left-20 w-[400px] h-[400px] text-[#1B4D3E] opacity-[0.02] transform -rotate-45" 
+          strokeWidth={0.5} 
+        />
+        {/* Bottom Right - Small Leaf */}
+        <Leaf 
+          className="absolute -bottom-20 right-10 w-[500px] h-[500px] text-[#1B4D3E] opacity-[0.03] transform rotate-90" 
+          strokeWidth={0.5} 
+        />
+      </div>
+
+      {/* NAVIGATION */}
+      <nav 
+        className={`fixed w-full z-50 transition-all duration-300 ease-in-out ${
+          scrolled ? 'bg-[#f9f7f2]/95 backdrop-blur-md shadow-sm py-4' : 'bg-transparent py-6'
+        }`}
+      >
+        <div className="max-w-6xl mx-auto px-6 flex justify-between items-center relative z-50">
+          <a href="#" className="font-serif text-2xl tracking-widest text-[#1c2e26] uppercase">
+            Jewel Abby<span className="text-[#1B4D3E]">.</span>
+          </a>
+
+          {/* Desktop Menu */}
+          <div className="hidden md:flex items-center space-x-10">
+            {navLinks.map((link) => (
+              <a 
+                key={link.name} 
+                href={link.href} 
+                className="text-xs uppercase tracking-widest text-[#4a5d55] hover:text-[#1B4D3E] transition-colors"
+              >
+                {link.name}
+              </a>
+            ))}
+            <button className="bg-[#1B4D3E] text-white px-6 py-2 rounded-full text-xs font-bold uppercase tracking-widest hover:bg-[#143d30] transition-colors shadow-lg shadow-[#1B4D3E]/20">
+              Get Started
+            </button>
+          </div>
+
+          {/* Mobile Toggle */}
+          <button className="md:hidden text-[#1c2e26]" onClick={() => setIsMenuOpen(!isMenuOpen)}>
+            {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
+          </button>
+        </div>
+
+        {/* Mobile Menu */}
+        {isMenuOpen && (
+          <div className="md:hidden absolute top-full left-0 w-full bg-[#f9f7f2] border-t border-[#1B4D3E]/10 shadow-xl p-6 flex flex-col space-y-4">
+            {navLinks.map((link) => (
+              <a 
+                key={link.name} 
+                href={link.href} 
+                className="text-sm uppercase tracking-widest text-[#1c2e26]"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                {link.name}
+              </a>
+            ))}
+          </div>
+        )}
+      </nav>
+
+      {/* 1. HERO SECTION */}
+      <header id="home" className="relative pt-32 pb-20 md:pt-48 md:pb-32 px-6 overflow-hidden z-10">
+        <div className="max-w-4xl mx-auto text-center relative z-10">
+          <span className="inline-block mb-6 px-4 py-1 border border-[#c2a878] rounded-full text-[10px] md:text-xs font-bold uppercase tracking-[0.2em] text-[#c2a878] bg-white">
+            The Jewel Method™
+          </span>
+          <h1 className="font-serif text-4xl md:text-6xl lg:text-7xl text-[#1c2e26] mb-4 leading-tight">
+            Embody Your <br/>
+            <span className="italic text-[#1B4D3E]">Soft Life</span>
+          </h1>
+          
+          <h2 className="font-serif text-xl md:text-2xl text-[#4a5d55] mb-8 font-light italic">
+            A gentle return to ease, clarity, and embodied living.
+          </h2>
+
+          <p className="text-[#5a6d65] text-lg max-w-2xl mx-auto mb-10 leading-relaxed font-light">
+            Join the journey of nervous system regulation, hormonal balance, and identity transformation.
+          </p>
+          <div className="flex flex-col md:flex-row gap-4 justify-center items-center">
+            <button className="px-8 py-4 bg-[#c2a878] text-white rounded-full font-bold uppercase tracking-widest text-xs hover:bg-[#b09665] transition-transform hover:scale-105 shadow-lg shadow-[#c2a878]/20">
+              Enter The Jewel Method
+            </button>
+            <button className="group flex items-center gap-2 px-8 py-4 bg-white/80 backdrop-blur-sm text-[#1c2e26] border border-[#1B4D3E]/20 rounded-full font-bold uppercase tracking-widest text-xs hover:border-[#1B4D3E] hover:text-[#1B4D3E] transition-all">
+              Shop Collection <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* 2. FEATURED PRODUCTS */}
+      <section id="featured" className="py-20 px-6 relative z-10">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-12">
+            <h2 className="font-serif text-3xl md:text-4xl text-[#1c2e26] mb-4">Start Your Journey</h2>
+            <div className="w-16 h-1 bg-[#1B4D3E] mx-auto opacity-50"></div>
+          </div>
+          
+          <div className="grid md:grid-cols-3 gap-8">
+            {featuredProducts.map((product) => (
+              <div 
+                key={product.id} 
+                className="group relative bg-[#f9f7f2] rounded-xl overflow-hidden shadow-sm hover:shadow-xl hover:shadow-[#1B4D3E]/10 transition-all duration-300 border border-[#c2a878]/10 hover:border-[#1B4D3E]/20 flex flex-col"
+              >
+                {/* LABEL */}
+                {product.label && (
+                   <div className="absolute top-0 left-1/2 -translate-x-1/2 bg-[#c2a878] text-white text-[10px] font-bold uppercase tracking-widest px-4 py-1 rounded-b-lg shadow-md z-10">
+                     {product.label}
+                   </div>
+                )}
+
+                {/* Product Icon Area */}
+                <div className="h-40 flex items-center justify-center relative bg-white/60">
+                    <div className="p-4 bg-white rounded-full shadow-lg group-hover:scale-110 transition-transform duration-300">
+                        {product.icon}
+                    </div>
+                </div>
+
+                <div className="p-6 flex flex-col flex-grow text-center bg-white/40 backdrop-blur-sm">
+                  <h3 className="font-serif text-xl text-[#1c2e26] mb-1">{product.title}</h3>
+                  <p className="text-xs uppercase tracking-widest text-[#4a5d55] mb-4">{product.subtitle}</p>
+                  <p className="text-sm text-[#5a6d65] mb-6 leading-relaxed flex-grow">
+                    {product.desc}
+                  </p>
+                  <div className="text-lg font-bold text-[#1B4D3E] mb-4">{product.price}</div>
+                  <button className="w-full py-3 bg-[#1B4D3E] text-white rounded-lg text-xs font-bold uppercase tracking-widest hover:bg-[#143d30] transition-colors shadow-lg shadow-[#1B4D3E]/10">
+                    {product.cta}
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 3. FULL PRODUCT COLLECTION */}
+      <section id="collection" className="py-24 px-6 relative z-10">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-16">
+            <h2 className="font-serif text-3xl md:text-4xl text-[#1c2e26] mb-4">Full Collection</h2>
+            <p className="text-[#5a6d65] max-w-xl mx-auto">
+              Browse all resources designed for regulation, hormonal balance, and sustainable living.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {products.map((product) => (
+              <div 
+                key={product.id} 
+                className="bg-white/60 backdrop-blur-sm rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 border border-transparent hover:border-[#1B4D3E]/20 flex flex-col"
+              >
+                <div className="p-6 flex flex-col flex-grow">
+                  <div className="flex justify-between items-start mb-4">
+                     {product.icon}
+                     <span className="text-xs font-bold text-[#1B4D3E] bg-[#f9f7f2] px-2 py-1 rounded">{product.price}</span>
+                  </div>
+                  <h3 className="font-serif text-lg text-[#1c2e26] mb-1">{product.title}</h3>
+                  <p className="text-xs text-[#5a6d65] mb-3">{product.subtitle}</p>
+                  <button className="mt-auto w-full py-2 border border-[#1B4D3E]/20 rounded text-[10px] font-bold uppercase tracking-widest text-[#4a5d55] hover:bg-[#1B4D3E] hover:text-white hover:border-[#1B4D3E] transition-colors">
+                    View Details
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 4. WHY THE METHOD WORKS & ABOUT */}
+      <section id="about" className="py-24 px-6 bg-[#1B4D3E] text-white relative z-10 overflow-hidden">
+        
+        {/* Subtle Dark Pattern Overlay */}
+        <Leaf className="absolute -left-20 top-20 w-96 h-96 text-white opacity-[0.05] transform -rotate-12 pointer-events-none" />
+
+        <div className="max-w-6xl mx-auto relative z-10">
+          
+          {/* Method Section */}
+          <div className="max-w-4xl mx-auto text-center mb-20">
+            <h2 className="font-serif text-3xl md:text-4xl mb-6">Why The Jewel Method™ Works</h2>
+            <p className="text-[#a5c2b8] max-w-2xl mx-auto mb-12 leading-relaxed">
+               The Jewel Method™️ was born out of lived experience and refined through professional training. It blends nervous system science, embodied practices, nourishment rituals, and identity work into a gentle, integrative framework.
+            </p>
+            <div className="grid md:grid-cols-2 gap-6 text-left">
+              {methodPoints.map((point, index) => (
+                <div key={index} className="flex items-center gap-4 bg-white/5 p-6 rounded-lg border border-white/10 hover:border-[#c2a878]/50 transition-colors">
+                  <CheckCircle className="w-6 h-6 text-[#c2a878] flex-shrink-0" />
+                  <span className="text-lg font-light tracking-wide">{point}</span>
+                </div>
+              ))}
+            </div>
+            <div className="mt-12 p-8 bg-white/5 rounded-xl border border-[#c2a878]/30">
+                <p className="text-[#c2a878] italic font-serif text-lg leading-relaxed">
+                   "True change happens not through force or pressure, but through safety, awareness, and gentle consistency."
+                </p>
+             </div>
+          </div>
+
+          {/* About Jewel Divider */}
+          <div className="w-full h-px bg-white/10 my-16"></div>
+
+          {/* About Jewel Section (Full Detail) */}
+          <div className="grid md:grid-cols-2 gap-16 items-start">
+             <div>
+                <span className="text-xs uppercase tracking-widest text-[#c2a878] mb-2 block">Founder of The Jewel Method™️</span>
+                <h3 className="font-serif text-3xl mb-6 text-white">About Jewel Abby</h3>
+                
+                <p className="text-[#d0e0da] leading-relaxed mb-6 font-light">
+                  Jewel Abby is an embodiment coach, wellness practitioner, and creative devoted to helping women live with softness, clarity, and embodied self-trust.
+                </p>
+                <p className="text-[#d0e0da] leading-relaxed mb-8 font-light">
+                  Her work integrates nervous system regulation, embodied movement, nourishment, and identity transformation to support sustainable soft-life living not as a trend, but as a deeply grounded way of being.
+                </p>
+
+                <div className="mb-8">
+                  <h4 className="flex items-center gap-2 font-serif text-xl mb-6 text-[#c2a878]">
+                    <GraduationCap className="w-5 h-5" /> Professional Background
+                  </h4>
+                  <p className="text-sm text-[#a5c2b8] mb-6">
+                    Jewel brings a rare, multidimensional approach to wellness, grounded in both formal training and lived experience. She is:
+                  </p>
+                  
+                  {/* CERTIFICATIONS CARDS */}
+                  <div className="space-y-4">
+                    {/* Cert 1 */}
+                    <div className="bg-white/5 p-4 rounded-lg border border-white/10 flex items-start gap-4 hover:border-[#c2a878]/30 transition-colors group">
+                        <div className="bg-[#c2a878]/10 group-hover:bg-[#c2a878]/20 p-2 rounded-full text-[#c2a878] transition-colors">
+                            <Award className="w-5 h-5" />
+                        </div>
+                        <div>
+                            <h5 className="font-bold text-white text-sm mb-1">Certified Professional Counselor</h5>
+                            <p className="text-xs text-[#a5c2b8]">Amani Counseling Institute, Kenya</p>
+                        </div>
+                    </div>
+
+                    {/* Cert 2 */}
+                    <div className="bg-white/5 p-4 rounded-lg border border-white/10 flex items-start gap-4 hover:border-[#c2a878]/30 transition-colors group">
+                        <div className="bg-[#c2a878]/10 group-hover:bg-[#c2a878]/20 p-2 rounded-full text-[#c2a878] transition-colors">
+                            <Award className="w-5 h-5" />
+                        </div>
+                        <div>
+                            <h5 className="font-bold text-white text-sm mb-1">Certified Chef</h5>
+                            <p className="text-xs text-[#a5c2b8]">Top Chefs International, Nairobi</p>
+                        </div>
+                    </div>
+
+                    {/* Cert 3 */}
+                    <div className="bg-white/5 p-4 rounded-lg border border-white/10 flex items-start gap-4 hover:border-[#c2a878]/30 transition-colors group">
+                        <div className="bg-[#c2a878]/10 group-hover:bg-[#c2a878]/20 p-2 rounded-full text-[#c2a878] transition-colors">
+                            <Award className="w-5 h-5" />
+                        </div>
+                        <div>
+                            <h5 className="font-bold text-white text-sm mb-1">Certified Fitness Trainer</h5>
+                            <p className="text-xs text-[#a5c2b8]">American Council on Exercise (ACE)</p>
+                        </div>
+                    </div>
+                  </div>
+
+                  <p className="text-xs text-[#a5c2b8] mt-6 italic border-l-2 border-[#c2a878] pl-3">
+                    These foundations allow her to bridge psychology, food, movement, and identity work into one cohesive embodied practice.
+                  </p>
+                </div>
+
+                <div>
+                  <h4 className="font-serif text-xl mb-2 text-[#c2a878]">Beyond the Work</h4>
+                  <p className="text-[#d0e0da] leading-relaxed font-light text-sm">
+                    Beyond her professional practice, Jewel is an entrepreneur, dancer, and creative expression that continues to shape her intuitive and embodied approach to leadership and healing. She believes softness is not weakness, but a form of strength rooted in self-awareness.
+                  </p>
+                </div>
+             </div>
+             
+             {/* Right Column: Image Gallery */}
+             <div className="space-y-6">
+                <div className="aspect-[4/5] rounded-xl overflow-hidden bg-[#143d30] relative group border border-white/5">
+                   <img 
+                      src="https://placehold.co/800x1000/143d30/a8a29e?text=Jewel+Abby+Portrait" 
+                      alt="Jewel Abby Portrait" 
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-90 group-hover:opacity-100"
+                   />
+                   <div className="absolute inset-0 bg-gradient-to-t from-[#143d30] via-transparent to-transparent opacity-60"></div>
+                </div>
+                
+                {/* Mini Gallery Grid */}
+                <div className="grid grid-cols-2 gap-4">
+                   <div className="aspect-square rounded-lg overflow-hidden bg-[#143d30] relative group border border-white/5">
+                      <img 
+                        src="https://placehold.co/400x400/143d30/999?text=Movement" 
+                        alt="Embodied Movement" 
+                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 opacity-80 group-hover:opacity-100"
+                      />
+                   </div>
+                   <div className="aspect-square rounded-lg overflow-hidden bg-[#143d30] relative group border border-white/5">
+                      <img 
+                        src="https://placehold.co/400x400/143d30/aaa?text=Kitchen" 
+                        alt="Soft Life Kitchen" 
+                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 opacity-80 group-hover:opacity-100"
+                      />
+                   </div>
+                </div>
+                <p className="text-center text-xs uppercase tracking-widest text-[#a5c2b8] mt-2">Life in Softness</p>
+             </div>
+          </div>
+
+        </div>
+      </section>
+
+      {/* 5. TESTIMONIALS */}
+      <section className="py-24 px-6 bg-white border-y border-[#c2a878]/10 relative z-10">
+        <div className="max-w-4xl mx-auto text-center">
+          <h2 className="font-serif text-3xl md:text-4xl mb-12 text-[#1c2e26]">What Readers Are Saying</h2>
+          <div className="grid md:grid-cols-2 gap-12">
+            <div className="bg-[#f9f7f2] p-8 rounded-2xl relative shadow-sm">
+              <div className="text-4xl text-[#c2a878] absolute top-4 left-6 opacity-30 font-serif">"</div>
+              <p className="text-lg font-serif italic mb-6 leading-relaxed text-[#5a6d65] relative z-10">"Jewel’s work brought me back into my body in the most gentle way possible. It feels like coming home."</p>
+              <span className="text-xs uppercase tracking-widest font-bold text-[#c2a878]">— A.M.</span>
+            </div>
+            <div className="bg-[#f9f7f2] p-8 rounded-2xl relative shadow-sm">
+              <div className="text-4xl text-[#c2a878] absolute top-4 left-6 opacity-30 font-serif">"</div>
+              <p className="text-lg font-serif italic mb-6 leading-relaxed text-[#5a6d65] relative z-10">"This is soft life done with intention and depth. Not just surface level, but true nervous system care."</p>
+              <span className="text-xs uppercase tracking-widest font-bold text-[#c2a878]">— K.L.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 6. FAQ SECTION */}
+      <section id="faq" className="py-24 px-6 relative z-10">
+        <div className="max-w-3xl mx-auto">
+          <div className="text-center mb-16">
+            <h2 className="font-serif text-3xl md:text-4xl text-[#1c2e26]">Frequently Asked Questions</h2>
+          </div>
+          <div className="space-y-4">
+            {faqs.map((faq, index) => (
+              <FaqItem key={index} question={faq.q} answer={faq.a} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* NEWSLETTER FOOTER */}
+      <footer className="bg-[#13362b] text-[#a5c2b8] py-20 px-6 relative z-10">
+        <div className="max-w-6xl mx-auto grid md:grid-cols-4 gap-12 border-b border-[#1B4D3E]/30 pb-12">
+          <div className="md:col-span-2">
+            <a href="#" className="font-serif text-2xl tracking-widest text-white uppercase block mb-6">
+              Jewel Abby<span className="text-[#c2a878]">.</span>
+            </a>
+            <p className="max-w-xs text-sm leading-relaxed mb-8">
+              Reframing life through nourishment, movement, and nervous system care. 
+              Join us for the journey home to yourself.
+            </p>
+            <div className="flex space-x-4">
+              <a href="#" className="hover:text-[#c2a878] transition-colors"><Instagram size={20} /></a>
+              <a href="#" className="hover:text-[#c2a878] transition-colors"><Mail size={20} /></a>
+            </div>
+          </div>
+
+          <div>
+            <h4 className="text-white text-sm uppercase tracking-widest font-bold mb-6">Explore</h4>
+            <ul className="space-y-4 text-sm">
+              <li><a href="#home" className="hover:text-white transition-colors">Home</a></li>
+              <li><a href="#featured" className="hover:text-white transition-colors">Shop</a></li>
+              <li><a href="#collection" className="hover:text-white transition-colors">Collection</a></li>
+              <li><a href="#about" className="hover:text-white transition-colors">About</a></li>
+              <li><a href="#faq" className="hover:text-white transition-colors">FAQ</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="text-white text-sm uppercase tracking-widest font-bold mb-6">Stay Connected</h4>
+            <div className="flex flex-col space-y-4">
+              <input 
+                type="email" 
+                placeholder="Your email address" 
+                className="bg-[#0f2b22] border border-[#1B4D3E] rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-[#c2a878] transition-colors text-white placeholder-[#5a6d65]"
+              />
+              <button className="bg-[#c2a878] text-white px-6 py-3 rounded-lg text-xs font-bold uppercase tracking-widest hover:bg-[#b09665] transition-colors">
+                Subscribe
+              </button>
+            </div>
+          </div>
+        </div>
+        <div className="max-w-6xl mx-auto pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-[#5a6d65]">
+          <p>&copy; 2026 Jewel Abby. All rights reserved.</p>
+          <div className="flex space-x-6 mt-4 md:mt-0">
+            <a href="#" className="hover:text-[#a5c2b8]">Privacy Policy</a>
+            <a href="#" className="hover:text-[#a5c2b8]">Terms of Service</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+};
+
+// Sub-component for FAQ Accordion
+const FaqItem = ({ question, answer }) => {
+  const [isOpen, setIsOpen] = useState(false);
+
+  return (
+    <div className="border border-[#1B4D3E]/10 rounded-lg overflow-hidden bg-white/50 backdrop-blur-sm">
+      <button 
+        className="w-full flex justify-between items-center p-6 bg-white hover:bg-[#f2efe9] transition-colors text-left"
+        onClick={() => setIsOpen(!isOpen)}
+      >
+        <span className="font-serif text-lg text-[#1c2e26]">{question}</span>
+        {isOpen ? <ChevronUp className="text-[#1B4D3E]" /> : <ChevronDown className="text-[#a5c2b8]" />}
+      </button>
+      <div 
+        className={`bg-[#f9f7f2] overflow-hidden transition-all duration-300 ease-in-out ${
+          isOpen ? 'max-h-48 opacity-100' : 'max-h-0 opacity-0'
+        }`}
+      >
+        <p className="p-6 text-[#5a6d65] text-sm leading-relaxed border-t border-[#1B4D3E]/10">
+          {answer}
+        </p>
+      </div>
+    </div>
+  );
+};
+
+export default App;
